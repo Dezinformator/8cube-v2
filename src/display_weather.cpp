@@ -105,23 +105,6 @@ void display_draw_weather() {
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ АНИМАЦИИ 8th CUBE
 // ============================================================
 
-// Смешивает два цвета RGB565 в пропорции t (0.0 = цвет a, 1.0 = цвет b)
-static uint16_t blendColor565(uint16_t a, uint16_t b, float t) {
-    // Распаковываем компоненты RGB565
-    uint8_t r_a = (a >> 11) & 0x1F;
-    uint8_t g_a = (a >> 5)  & 0x3F;
-    uint8_t b_a =  a        & 0x1F;
-
-    uint8_t r_b = (b >> 11) & 0x1F;
-    uint8_t g_b = (b >> 5)  & 0x3F;
-    uint8_t b_b =  b        & 0x1F;
-
-    uint8_t r = r_a + (uint8_t)((r_b - (int)r_a) * t);
-    uint8_t g = g_a + (uint8_t)((g_b - (int)g_a) * t);
-    uint8_t bv = b_a + (uint8_t)((b_b - (int)b_a) * t);
-
-    return (r << 11) | (g << 5) | bv;
-}
 
 // Рисует большую цифру "8" в стиле логотипа куба
 // cx, cy — центр; size — размер шрифта

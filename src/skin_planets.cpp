@@ -226,29 +226,29 @@ static void clock_draw_planets() {
     int cur_sec = timeinfo.tm_sec;
 
     if (timeinfo.tm_hour != last_hour) {
-        tft.fillRect(60, 92, 50, 32, GC9A01A_BLACK);
+        tft.fillRect(64, 92, 50, 32, GC9A01A_BLACK);
         strftime(buf, sizeof(buf), "%H", &timeinfo);
         tft.setTextColor(GC9A01A_MAGENTA);
         tft.setTextSize(4);
-        tft.setCursor(60, 92);
+        tft.setCursor(64, 92);
         tft.print(buf);
         last_hour = timeinfo.tm_hour;
     }
 
     // Двоеточие мигает
-    tft.fillRect(107, 92, 14, 32, GC9A01A_BLACK);
+    tft.fillRect(112, 92, 14, 32, GC9A01A_BLACK);
     tft.setTextColor(GC9A01A_CYAN);
     tft.setTextSize(4);
-    tft.setCursor(107, 92);
+    tft.setCursor(111, 92);
     tft.print((cur_sec % 2 == 0) ? ":" : " ");
     last_sec = cur_sec;
 
     if (timeinfo.tm_min != last_min) {
-        tft.fillRect(121, 92, 50, 32, GC9A01A_BLACK);
+        tft.fillRect(125, 92, 50, 32, GC9A01A_BLACK);
         strftime(buf, sizeof(buf), "%M", &timeinfo);
         tft.setTextColor(GC9A01A_GREEN);
         tft.setTextSize(4);
-        tft.setCursor(121, 92);
+        tft.setCursor(125, 92);
         tft.print(buf);
         last_min = timeinfo.tm_min;
     }

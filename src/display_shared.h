@@ -44,3 +44,9 @@ extern unsigned long planets_last_hour_draw;
 // Функции из display_core.cpp используемые в других модулях
 void drawArcSegment(uint16_t color, float prev_progress, float curr_progress,
                     int radius, int thickness);
+uint16_t blendColor565(uint16_t a, uint16_t b, float t);
+void drawIcon(int x, int y, const uint16_t* icon, int w, int h);
+void drawNoTime();
+
+// Forward declarations скинов
+void clock_draw_arcs();    // определена в skin_arcs.cpp

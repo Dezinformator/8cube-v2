@@ -8,29 +8,7 @@
 #include <time.h>
 #include <WiFi.h>
 
-static void drawNoTime() {
-    // Рисуем только при изменении статуса (не каждый кадр)
-    static char last_status[32] = "";
-    if (strcmp(last_status, ntp_status) == 0) return;
-    strncpy(last_status, ntp_status, sizeof(last_status) - 1);
-
-    tft.fillScreen(GC9A01A_BLACK);
-
-    // --:-- по центру серым
-    tft.setTextColor(0x4208);   // тёмно-серый
-    tft.setTextSize(5);
-    tft.setCursor(55, 95);
-    tft.print("--:--");
-
-    // Статус NTP снизу
-    tft.setTextColor(GC9A01A_CYAN);
-    tft.setTextSize(1);
-    int sw = strlen(ntp_status) * 6;
-    tft.setCursor(120 - sw / 2, 155);
-    tft.print(ntp_status);
-}
-
-static void clock_draw_arcs() {
+void clock_draw_arcs() {
     struct tm timeinfo;
 
     if (!getLocalTime(&timeinfo)) {

@@ -13,7 +13,7 @@
 Adafruit_GC9A01A tft(TFT_CS, TFT_DC, TFT_RST);
 
 // Forward declaration — функция определена ниже, но используется раньше
-static uint16_t blendColor565(uint16_t a, uint16_t b, float t);
+
 
 // ============================================================
 // КЭШ ДЛЯ ОПТИМИЗАЦИИ ПЕРЕРИСОВКИ
@@ -48,7 +48,25 @@ float last_hour_progress = 0.0f;
 // icon — массив uint16_t в PROGMEM (64x64 пикселей)
 // w, h — размер иконки (64, 64)
 // ============================================================
-static void drawIcon(int x, int y, const uint16_t* icon, int w, int h) {
+
+// Смешивает два цвета RGB565 в пропорции t (0.0 = цвет a, 1.0 = цвет b)
+uint16_t blendColor565(uint16_t a, uint16_t b, float t) {
+    uint8_t r_a = (a >> 11) & 0x1F;
+    uint8_t g_a = (a >> 5)  & 0x3F;
+    uint8_t b_a =  a        & 0x1F;
+
+    uint8_t r_b = (b >> 11) & 0x1F;
+    uint8_t g_b = (b >> 5)  & 0x3F;
+    uint8_t b_b =  b        & 0x1F;
+
+    uint8_t r  = r_a + (uint8_t)((r_b - (int)r_a) * t);
+    uint8_t g  = g_a + (uint8_t)((g_b - (int)g_a) * t);
+    uint8_t bv = b_a + (uint8_t)((b_b - (int)b_a) * t);
+
+    return (r << 11) | (g << 5) | bv;
+}
+
+void drawIcon(int x, int y, const uint16_t* icon, int w, int h) {
     // Читаем данные из Flash построчно и рисуем через drawRGBBitmap
     // Но сначала копируем строку в буфер (RAM), так как drawRGBBitmap
     // требует указатель в RAM на некоторых версиях библиотеки
@@ -252,7 +270,7 @@ ClockSkin display_get_skin() {
 // ============================================================
 
 // Экран ожидания NTP — показывает --:-- и статус подключения
-static void drawNoTime() {
+void drawNoTime() {
     // Рисуем только при изменении статуса (не каждый кадр)
     static char last_status[32] = "";
     if (strcmp(last_status, ntp_status) == 0) return;
