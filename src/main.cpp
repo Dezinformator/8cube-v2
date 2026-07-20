@@ -15,8 +15,8 @@
 // КОНСТАНТЫ И ДАННЫЕ
 // ============================================================
 
-const char* WIFI_SSID     = "SiriusAirusHaus";
-const char* WIFI_PASSWORD = "Popova20";
+const char* WIFI_SSID     = "";
+const char* WIFI_PASSWORD = "";
 
 // Координаты и ключ Яндекс Погоды — начальные значения.
 // После первого сохранения через веб-интерфейс берутся из Preferences.
